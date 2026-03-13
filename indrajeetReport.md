@@ -78,6 +78,27 @@ English uses multiple letters like `bh`, `dh`, `gy`, which causes more splits.
 
 ---
 
+## Task 6 — UNK Token Test
+
+To test how the tokenizer handles unknown inputs, I tried encoding different types of text that were not part of the training data.
+
+Examples tested:
+- Chinese text
+- Arabic text
+- Emoji
+- Rare symbols
+
+### Observation
+
+The tokenizer did **not produce `<unk>` tokens** for these inputs.  
+Instead, the BPE tokenizer split the text into **smaller subword pieces or characters**.
+
+Example: 
+
+![Unk Test](output-images/image-4.png)
+
+---
+
 ## Task 7 — Encode → Decode Round Trip
 
 A tokenizer should ideally be **lossless**, meaning that if we encode text into tokens and then decode it, we should get the **same original string**.
