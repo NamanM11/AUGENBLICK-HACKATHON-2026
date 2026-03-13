@@ -78,6 +78,33 @@ English uses multiple letters like `bh`, `dh`, `gy`, which causes more splits.
 
 ---
 
+## Task 7 — Encode → Decode Round Trip
+
+A tokenizer should ideally be **lossless**, meaning that if we encode text into tokens and then decode it, we should get the **same original string**.
+
+We tested this by encoding and decoding several multilingual examples.
+
+### Results
+
+![Round Trip Test](output-images/image-3.png)
+
+### Explanation
+
+- Exact round trips happen when the tokenizer vocabulary contains the required tokens.
+- Lossy cases occur due to **whitespace normalization** or **Unicode normalization**.
+
+### Is this a bug?
+
+No. This is an **acceptable design trade-off**. Tokenizers normalize text to keep tokenization consistent.
+
+### `round_trip_success_rate`
+
+The `round_trip_success_rate` metric measures **how often encode → decode returns the exact same string**.
+
+It does **not measure meaning or visual similarity**, only strict string equality.
+
+---
+
 ## Task 8 — What Does the Normalizer Actually Do?
 
 We tested how the tokenizer's normalizer processes two Devanagari phrases before tokenization.
